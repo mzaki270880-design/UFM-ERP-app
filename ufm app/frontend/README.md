@@ -1,0 +1,1 @@
+UFM Frontend (Mobile-first). Set NEXT_PUBLIC_API_BASE to backend URL and run `npm run dev` for local dev.

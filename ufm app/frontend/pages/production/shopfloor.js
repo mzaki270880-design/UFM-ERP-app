@@ -1,0 +1,4 @@
+import {useState} from 'react'; import Header from '../../components/Header'; import axios from 'axios';
+export default function Shopfloor(){ const [prod,setProd]=useState(''); const [msg,setMsg]=useState('');
+  const createOp=async()=>{ try{ const r=await axios.post(process.env.NEXT_PUBLIC_API_BASE + '/api/production/' + prod + '/operations', {op_seq:10,op_code:'OP1',description:'Mobile op',est_time_minutes:5}); setMsg('Op '+r.data.op_id); }catch(e){ setMsg('Err') } }
+  return (<div><Header title='Shopfloor' /><main className='container'><div className='card'><label>Production ID</label><input value={prod} onChange={e=>setProd(e.target.value)} /><div style={{marginTop:12}}><button onClick={createOp}>Create Operation</button></div><div style={{marginTop:8,color:'green'}}>{msg}</div></div></main></div>); }
